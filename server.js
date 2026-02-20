@@ -15,7 +15,7 @@ const PORT = process.env.PORT || 5001;
 
 // Middleware
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:3000','https://crime-rate-prediction-frontend.onrender.com'],
+  origin: ['http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:3000', 'https://crime-rate-prediction-frontend.onrender.com'],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -43,7 +43,7 @@ app.use((req, res, next) => {
 app.options('*', (req, res) => {
   console.log('⚙️ Handling preflight request for:', req.path);
   const origin = req.headers.origin;
-  if (['http://localhost:3000', 'http://localhost:5173','https://crime-rate-prediction-frontend.onrender.com'].includes(origin)) {
+  if (['http://localhost:3000', 'http://localhost:5173', 'https://crime-rate-prediction-frontend.onrender.com'].includes(origin)) {
     res.header('Access-Control-Allow-Origin', origin);
   }
   res.header('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS');
